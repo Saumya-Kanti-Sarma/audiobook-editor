@@ -18,28 +18,31 @@ const FONT_OPTIONS = [
 export const ThemeSelector: React.FC<Props> = ({ theme, onChange }) => {
   const update = (partial: Partial<Theme>) => onChange({ ...theme, ...partial });
 
+  // input[type=color] only accepts 6-digit hex — strip alpha if present
+  const hex6 = (color: string) => (color || "#000000").slice(0, 7);
+
   return (
     <div className="theme-selector">
       <h3>Theme</h3>
 
       <div className="theme-row">
         <label>Background</label>
-        <input type="color" value={theme.background} onChange={(e) => update({ background: e.target.value })} />
+        <input type="color" value={hex6(theme.background)} onChange={(e) => update({ background: e.target.value })} />
       </div>
 
       <div className="theme-row">
         <label>Current Word</label>
-        <input type="color" value={theme.currentColor} onChange={(e) => update({ currentColor: e.target.value })} />
+        <input type="color" value={hex6(theme.currentColor)} onChange={(e) => update({ currentColor: e.target.value })} />
       </div>
 
       <div className="theme-row">
         <label>Past Words</label>
-        <input type="color" value={theme.pastColor} onChange={(e) => update({ pastColor: e.target.value })} />
+        <input type="color" value={hex6(theme.pastColor)} onChange={(e) => update({ pastColor: e.target.value })} />
       </div>
 
       <div className="theme-row">
         <label>Future Words</label>
-        <input type="color" value={theme.futureColor} onChange={(e) => update({ futureColor: e.target.value })} />
+        <input type="color" value={hex6(theme.futureColor)} onChange={(e) => update({ futureColor: e.target.value })} />
       </div>
 
       <div className="theme-row">

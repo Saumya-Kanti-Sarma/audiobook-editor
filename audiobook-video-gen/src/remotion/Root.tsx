@@ -1,15 +1,20 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, getInputProps } from "remotion";
 import { AudiobookComposition } from "./AudiobookComposition";
 import { DEFAULT_THEME } from "../types";
 
 export const RemotionRoot: React.FC = () => {
+  const inputProps = getInputProps() as { audioDuration?: number; fps?: number };
+  const fps = inputProps?.fps ?? 30;
+  const audioDuration = inputProps?.audioDuration ?? 60;
+  const durationInFrames = Math.ceil(audioDuration * fps) + fps; // +1s buffer
+
   return (
     <Composition
       id="Audiobook"
       component={AudiobookComposition as any}
-      durationInFrames={1800}
-      fps={30}
+      durationInFrames={durationInFrames}
+      fps={fps}
       width={1920}
       height={1080}
       defaultProps={{
@@ -17,7 +22,7 @@ export const RemotionRoot: React.FC = () => {
         scriptChunks: [],
         theme: DEFAULT_THEME,
         transition: "fade" as const,
-        audioDuration: 60,
+        audioDuration,
       }}
     />
   );
